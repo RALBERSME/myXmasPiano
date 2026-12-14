@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christmas Synthesizer & Piano (Public Domain)</title>
+    <link rel="stylesheet" href="song.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        <img src="Images/Xmas1.png" width="80px" height="80px" /> Christmas
+        Synthesizer & Piano
+      </h1>
+      <p class="subtitle">
+        10 public domain Christmas carols – play chords (a), melody (b), or both
+        simultaneously.
+      </p>
+
+      <div class="toolbar">
+        <div class="toolbar-header">
+          <span>Public Domain Songs (JSON):</span>
+          <div class="json-tools">
+            <input type="file" id="jsonFileInput" accept=".json" hidden />
+            <button type="button" id="importJsonBtn" class="btn-small accent">
+              📂 Import JSON
+            </button>
+          </div>
+        </div>
+        <div class="presets-grid">
+          <button
+            type="button"
+            class="btn-small song-btn active"
+            data-song="jingleBells"
+          >
+            1. Jingle Bells
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="stilleNacht"
+          >
+            2. Silent Night
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="oTannenbaum"
+          >
+            3. O Christmas Tree
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="weWishYou"
+          >
+            4. We Wish You a Merry Christmas
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="alleJahreWieder"
+          >
+            5. Every Year Again
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="deckTheHalls"
+          >
+            6. Deck the Halls
+          </button>
+          <button type="button" class="btn-small song-btn" data-song="lesAnges">
+            7. Angels We Have Heard on High
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="joyToTheWorld"
+          >
+            8. Joy to the World
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="leiseRieselt"
+          >
+            9. Softly Falls the Snow
+          </button>
+          <button
+            type="button"
+            class="btn-small song-btn"
+            data-song="oDuFroehliche"
+          >
+            10. O How Joyfully
+          </button>
+        </div>
+      </div>
+
+      <label for="notesInput"
+        >Active JSON Code (Track a = Chords, Track b = Melody):</label
+      >
+      <textarea id="notesInput" rows="6"></textarea>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="tempoInput"
+            >Tempo (BPM): <span id="tempoValue">132</span></label
+          >
+          <input type="range" id="tempoInput" min="60" max="200" value="132" />
+        </div>
+
+        <div class="control-group">
+          <label for="waveSelect">Sound (Waveform):</label>
+          <select id="waveSelect">
+            <option value="triangle">Triangle (Soft / Electric Piano)</option>
+            <option value="sine">Sine (Clear / Bells)</option>
+            <option value="square">Square (8-Bit / Music Box)</option>
+            <option value="sawtooth">Sawtooth (Synth / Organ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="playChordsBtn" class="btn secondary">
+          ▶ (a) Chords Only
+        </button>
+        <button id="playMelodyBtn" class="btn secondary">
+          ▶ (b) Melody Only
+        </button>
+        <button id="playBothBtn" class="btn primary">
+          ▶ (a + b) Play Both
+        </button>
+        <button id="stopBtn" class="btn danger" disabled>⏹ Stop</button>
+      </div>
+
+      <div class="status-bar">
+        Active: <strong id="currentNoteDisplay">-</strong>
+      </div>
+
+      <div class="piano-wrapper">
+        <div id="piano" class="piano"></div>
+      </div>
+
+      <div class="help-box">
+        <strong>Controls:</strong>
+        <ul>
+          <li>
+            <strong>Play Simultaneously:</strong> Click
+            <strong>(a + b) Play Both</strong> to hear and watch accompaniment
+            chords and melody in sync on the piano.
+          </li>
+          <li>
+            <strong>PC Keyboard:</strong> <code>A S D F G H J K L :</code> =
+            white keys (C4–D5), <code>W E T Y U O P</code> = black keys.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="song.js"></script>
+  </body>
+</html>
